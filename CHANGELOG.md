@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 - unreleased
+## 1.0.0 - 2026-12-21
 
 First version: agy-tasks 0.4.2 and glintline-statusline 1.1.0 as one plugin.
 
