@@ -1,10 +1,20 @@
-# Plumrow
+<div align="center">
 
-**Compact task lines, a calm status line and a matching theme for [Claude Code](https://code.claude.com). One plugin, one install.**
+# ● Plumrow
 
-<p align="center">
-  <img src="assets/plumrow.svg" alt="Claude Code with Plumrow: one short line per kind of work, step progress on the spinner, and a status line with folder, git, model, context, limits, memory, cost and background tasks" width="860">
-</p>
+**Compact task lines, a calm status line and a matching theme for [Claude Code](https://code.claude.com).<br>One plugin, one install.**
+
+[![CI](https://github.com/yshaish1/plumrow/actions/workflows/ci.yml/badge.svg)](https://github.com/yshaish1/plumrow/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/yshaish1/plumrow?color=a78bfa&label=release)](https://github.com/yshaish1/plumrow/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-6fcf73)](LICENSE)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-e8875a)](https://code.claude.com/docs/en/plugins)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-e5c07b?logo=python&logoColor=white)](https://www.python.org)
+[![Platforms](https://img.shields.io/badge/macOS%20%C2%B7%20Linux%20%C2%B7%20WSL-supported-6aa9f4)](#install)
+[![Stars](https://img.shields.io/github/stars/yshaish1/plumrow?style=flat&color=e5c07b)](https://github.com/yshaish1/plumrow/stargazers)
+
+<img src="assets/plumrow.svg" alt="A Claude Code turn with Plumrow: the prompt is typed, short task lines appear with live timers, steps count up, the turn ends with a summary, and the status line below keeps updating" width="860">
+
+</div>
 
 ## Install
 
@@ -52,6 +62,8 @@ Opus 5.5 high · ctx ━━━━━━━━━━━━ 42% · 5h 23% (2h05m) 
 ◌ Run the test suite 1m · Check the docs 40s
 ```
 
+<img src="assets/status.svg" alt="The status line going from green to gold to red as the context fills up" width="860">
+
 - **Folder and git:** changed `±`, untracked `?`, ahead `↑`, behind `↓`. The dot shows the fullest of your context and limits.
 - **Model and usage:** context, 5-hour and 7-day limits with time to reset, memory colored by pressure, and the session's estimated cost.
 - **Background tasks:** title and running time, only while they run.
@@ -87,7 +99,7 @@ claude --plugin-dir .                  # try your copy
 claude plugin validate .
 claude plugin test .
 python3 -m unittest discover tests
-python3 scripts/render-svg.py          # redraw the image above
+python3 scripts/render-svg.py          # redraw the images
 ```
 
 Independent project, not affiliated with or endorsed by Anthropic.
