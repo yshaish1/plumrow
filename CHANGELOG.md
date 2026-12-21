@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 - unreleased
+## 1.1.0 - 2026-12-21
 
 - Proof check: a turn that changed code without a passing check ends with "not tested", and Claude is asked once to run your project's check.
 - Loop breaker: when a command fails 3 times with the same error, Claude is told to stop retrying and rethink.
