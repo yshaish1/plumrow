@@ -72,7 +72,7 @@ curl -fsSL https://raw.githubusercontent.com/yshaish1/glintline-statusline/main/
 - It works in the terminal. The desktop app and VS Code panel keep their own look.
 - It makes no network requests and uses no tokens. It reads what Claude Code gives it, the session's transcript (for background tasks), `git status` and your system's memory counters.
 - A task you stop yourself in `/tasks` leaves no mark in the transcript, so its title can stay until you resume or start a session. Monitors and workflows aren't shown.
-- On older Claude Code versions, [glintline-statusline](https://github.com/yshaish1/glintline-statusline) gives you the status line alone.
+- On older Claude Code versions, [glintline-statusline](https://github.com/yshaish1/glintline-statusline) gives you the status line alone. It is archived and gets no updates, but still installs.
 
 ## Contributing
 
