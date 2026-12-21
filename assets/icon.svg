@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2b35"/>
+      <stop offset="1" stop-color="#17181e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+  <g transform="translate(0 28)">
+  <!-- prompt: purple chevron + faint rule above -->
+  <rect x="200" y="214" width="624" height="14" rx="7" fill="#3a3b44"/>
+  <path d="M206 290 L262 330 L206 370" fill="none" stroke="#9d8cff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="300" y="315" width="330" height="30" rx="15" fill="#9d8cff"/>
+  <!-- task lines -->
+  <circle cx="234" cy="480" r="34" fill="#4ec97a"/>
+  <rect x="300" y="462" width="300" height="36" rx="18" fill="#4ec97a"/>
+  <rect x="624" y="462" width="200" height="36" rx="18" fill="#8b8b8b" opacity=".55"/>
+
+  <circle cx="234" cy="600" r="34" fill="#4ec97a"/>
+  <rect x="300" y="582" width="230" height="36" rx="18" fill="#d7ba7d"/>
+  <rect x="554" y="582" width="270" height="36" rx="18" fill="#8b8b8b" opacity=".55"/>
+
+  <circle cx="234" cy="720" r="34" fill="#e8a23d"/>
+  <rect x="300" y="702" width="260" height="36" rx="18" fill="#d97757"/>
+  <rect x="584" y="702" width="120" height="36" rx="18" fill="#8b8b8b" opacity=".55"/>
+  </g>
+</svg>

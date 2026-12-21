@@ -1,0 +1,6 @@
+{
+  "name": "plumrow",
+  "description": "Task lines, status line and theme for Claude Code",
+  "owner": { "name": "yshaish1" },
+  "plugins": [{ "name": "plumrow", "source": "./" }]
+}

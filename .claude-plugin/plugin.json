@@ -1,0 +1,11 @@
+{
+  "name": "plumrow",
+  "version": "0.1.0",
+  "description": "Compact task lines, a calm status line and a matching theme for Claude Code.",
+  "author": { "name": "yshaish1" },
+  "homepage": "https://github.com/yshaish1/plumrow",
+  "repository": "https://github.com/yshaish1/plumrow",
+  "license": "MIT",
+  "keywords": ["statusline", "transcript", "ui", "tasks", "theme"],
+  "types": "./types/index.d.ts"
+}

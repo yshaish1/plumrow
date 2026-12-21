@@ -1,0 +1,7 @@
+.DS_Store
+*.log
+__pycache__/
+Plans/
+.claude/
+.claude-plugin/types/
+node_modules/

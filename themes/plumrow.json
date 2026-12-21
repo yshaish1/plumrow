@@ -1,0 +1,17 @@
+{
+  "name": "Plumrow",
+  "base": "dark",
+  "overrides": {
+    "claude": "#a78bfa",
+    "planMode": "#6aa9f4",
+    "autoAccept": "#a78bfa",
+    "warning": "#e5c07b",
+    "error": "#e5604f",
+    "success": "#6fcf73",
+    "bashBorder": "#e8875a",
+    "permission": "#a78bfa",
+    "fastMode": "#e8875a",
+    "inactive": "#8b8d98",
+    "subtle": "#5c5e6b"
+  }
+}
