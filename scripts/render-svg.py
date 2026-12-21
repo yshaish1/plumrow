@@ -142,6 +142,26 @@ def filling(app, x):
     return window(status(frames, x, 66), 940, 112, "as the context fills up")
 
 
+def smart(x):
+    """The loop breaker, then the proof check."""
+    total, fail = 18, "(npm test → 41 passed, 1 failed) 2.1s"
+    note = lambda what: (("  ⚑ Plumrow ", PURPLE, True), (what, YELLOW, False))  # noqa: E731
+    steps = (
+        (0, (("> fix the login test", USER, True),)),
+        (1, (("● ", FAIL, False), ("Ran", GREEN, True), (" " + fail, DIM, False))),
+        (2.5, (("● ", FAIL, False), ("Ran", GREEN, True), (" " + fail, DIM, False))),
+        (4, (("● ", FAIL, False), ("Ran", GREEN, True), (" " + fail, DIM, False))),
+        (5, note("Same error 3 times: asked Claude to rethink")),
+        (7, (("● ", DONE, False), ("Explored", GOLD, True), (" 1 file (auth/session.ts → 88 lines)", DIM, False))),
+        (8.5, (("● ", DONE, False), ("Edited", CORAL, True), (" (auth/session.ts → +2 −1) 0.1s", DIM, False))),
+        (10, note("Not tested: asked Claude to run npm test")),
+        (12, (("● ", DONE, False), ("Ran", GREEN, True), (" (npm test → 42 passed) 2.0s", DIM, False))),
+        (13, (("● ", RUN, False), ("Done in 14s", FG, True), (" · 1 file · 4 commands · 1 edit · 3 failed", DIM, False))),
+    )
+    out = "".join(during(text(runs, x, 66 + n * LINE), at, total, total) for n, (at, runs) in enumerate(steps))
+    return window(out, 940, 66 + len(steps) * LINE, "Claude Code")
+
+
 def main():
     (ROOT / "assets").mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -154,6 +174,8 @@ def main():
         for name, draw in (("plumrow", turn), ("status", filling)):
             (ROOT / f"assets/{name}.svg").write_text(draw(app, 28), encoding="utf-8")
             print(f"wrote assets/{name}.svg")
+        (ROOT / "assets/smart.svg").write_text(smart(28), encoding="utf-8")
+        print("wrote assets/smart.svg")
 
 
 if __name__ == "__main__":

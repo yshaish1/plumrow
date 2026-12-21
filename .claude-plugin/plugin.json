@@ -1,11 +1,19 @@
 {
   "name": "plumrow",
-  "version": "1.0.0",
-  "description": "Compact task lines, a calm status line and a matching theme for Claude Code.",
+  "version": "1.1.0",
+  "description": "Compact task lines, a calm status line and a theme for Claude Code, with a nudge when Claude skips the tests or repeats a failing command.",
   "author": { "name": "yshaish1" },
   "homepage": "https://github.com/yshaish1/plumrow",
   "repository": "https://github.com/yshaish1/plumrow",
   "license": "MIT",
   "keywords": ["statusline", "transcript", "ui", "tasks", "theme"],
+  "userConfig": {
+    "reminders": {
+      "type": "boolean",
+      "title": "Reminders to Claude",
+      "description": "Ask Claude once to run your checks when it changed code without testing, and to rethink when a command keeps failing the same way. Uses a few tokens.",
+      "default": true
+    }
+  },
   "types": "./types/index.d.ts"
 }

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 - unreleased
+
+- Proof check: a turn that changed code without a passing check ends with "not tested", and Claude is asked once to run your project's check.
+- Loop breaker: when a command fails 3 times with the same error, Claude is told to stop retrying and rethink.
+- Limit forecast: the 5-hour and 7-day limits show when they will run out, if that is before they reset.
+- A "Reminders to Claude" setting turns the first two reminders off.
+
 ## 1.0.0 - 2026-12-21
 
 First version: agy-tasks 0.4.2 and glintline-statusline 1.1.0 as one plugin.

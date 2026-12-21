@@ -52,6 +52,16 @@ class StatusLine(Base):
         self.assertIn("Claude", self.line({}))
         self.line({"context_window": {"used_percentage": None}, "rate_limits": None, "cost": None})
 
+    def test_limit_forecast(self):
+        def limit(key, pct, left):
+            return self.line({"rate_limits": {key: {"used_percentage": pct, "resets_at": time.time() + left + 30}}}, columns=200)
+        self.assertRegex(limit("five_hour", 80, 7200), r"5h 80% \(out \d\d:\d\d, resets 2h00m\)")
+        self.assertRegex(limit("seven_day", 60, 5 * 86400), r"7d 60% \(out [A-Z\d][\w:]+, resets 5d0h\)")
+        self.assertIn("5h 40% (2h00m)", limit("five_hour", 40, 7200))  # lasts until the reset
+        self.assertIn("5h 25% (4h40m)", limit("five_hour", 25, 16800))  # too early to tell
+        self.assertIn("5h 100% (2h00m)", limit("five_hour", 100, 7200))
+        self.assertNotIn("(", self.line({"rate_limits": {"five_hour": {"used_percentage": 80}}}).split("5h")[1].split("·")[0])
+
     def test_narrow_lines_fit(self):
         for row in self.line(FULL, columns=44).splitlines():
             self.assertLessEqual(len(row), 40)

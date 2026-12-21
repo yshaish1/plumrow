@@ -1,6 +1,8 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
+import { counts } from './checks'
+import { isUntested, newTurn } from './smart'
 import type { Attached, Draft, Step, Timing, TurnSummary } from '../types'
 
 // ---------- state ----------
@@ -231,11 +233,8 @@ function result(c: Call): string {
   switch (c.tool) {
     case 'Bash': {
       const out = `${field(o, 'stdout')}\n${field(o, 'stderr')}`
-      const tests = out.match(/(\d+)\s+(passed|passing|tests? passed)/i)
-      if (tests) {
-        const failed = out.match(/(\d+)\s+(failed|failing)/i)
-        return failed && failed[1] !== '0' ? `${tests[1]} passed, ${failed[1]} failed` : `${tests[1]} passed`
-      }
+      const { passed, failed } = counts(out)
+      if (passed) return failed ? `${passed} passed, ${failed} failed` : `${passed} passed`
       const lines = field(o, 'stdout').split('\n').filter(l => l.trim() !== '')
       if (lines.length === 0) return obj(o).backgroundTaskId ? 'in background' : 'ok'
       if (lines.length === 1 && lines[0]!.trim().length <= 24) return lines[0]!.trim()
@@ -580,6 +579,7 @@ export const tasks: Register = on => {
 
   on('turn.start', async ($, e, next) => {
     if (!e.agentId) {
+      newTurn()
       turnStart = await $.clock.now()
       cur = { ms: 0, files: 0, searches: 0, commands: 0, edits: 0, other: 0, failed: 0 }
       await update($, steps, list => (list.length && list.every(x => x.status === 'completed') ? [] : list))
@@ -589,7 +589,7 @@ export const tasks: Register = on => {
 
   on('turn.complete', async ($, e, next) => {
     if (!e.agentId && turnStart) {
-      const done: TurnSummary = { ...cur, ms: (await $.clock.now()) - turnStart }
+      const done: TurnSummary = { ...cur, ms: (await $.clock.now()) - turnStart, isUntested: isUntested() }
       await update($, turns, list => [...list, done].slice(-50))
     }
     return next(e)
@@ -712,6 +712,7 @@ export const tasks: Register = on => {
             {bits.length ? ` · ${bits.join(' · ')}` : ''}
             {best.failed ? ` · ${best.failed} failed` : ''}
           </Text>
+          {best.isUntested ? <Text color={PAL.gold}> · not tested</Text> : ''}
         </Text>
       </Box>
     )

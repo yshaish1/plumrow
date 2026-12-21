@@ -2,7 +2,7 @@
 
 # ● Plumrow
 
-**Compact task lines, a calm status line and a matching theme for [Claude Code](https://code.claude.com).<br>One plugin, one install.**
+**Compact task lines, a calm status line, and a nudge when Claude skips the tests or goes in circles.<br>One plugin, one install, for [Claude Code](https://code.claude.com).**
 
 [![CI](https://github.com/yshaish1/plumrow/actions/workflows/ci.yml/badge.svg)](https://github.com/yshaish1/plumrow/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/yshaish1/plumrow?color=a78bfa&label=release)](https://github.com/yshaish1/plumrow/releases)
@@ -39,6 +39,18 @@ You need a recent Claude Code (tested on 2.1.353) and Python 3.8 or newer, on ma
 | Uninstall | `/plugin` > **Installed** | `claude plugin uninstall plumrow@plumrow` |
 
 Plumrow doesn't edit your settings. If you have a status line of your own, it comes back when you turn Plumrow off.
+
+## It keeps Claude honest
+
+<img src="assets/smart.svg" alt="The same test fails three times and Plumrow asks Claude to rethink; Claude finds the cause, edits, and is asked to run the tests before it finishes" width="860">
+
+- **Proof check.** When Claude changes code and no test, build, type check or lint has passed since, the turn ends with `not tested`. If your project has a check, Claude is asked once to run it, or to say why it doesn't apply.
+- **Loop breaker.** When the same command fails 3 times with the same error, Claude is told to stop retrying, read the error again and question its assumption.
+- **Limit forecast.** The status line shows when a limit will run out, if that comes before the reset: `5h 72% (out 14:20, resets 1h40m)`.
+
+It finds your check in `package.json`, `Cargo.toml`, `go.mod`, `Makefile`, `pyproject.toml`, `pytest.ini` or a Python `tests` folder, or uses one Claude already ran. A small message tells you each time Claude is reminded.
+
+Don't want the reminders? Turn off **Reminders to Claude** in `/config`. `not tested` and the forecast still show.
 
 ## Task lines
 
@@ -82,7 +94,8 @@ curl -fsSL https://raw.githubusercontent.com/yshaish1/glintline-statusline/main/
 ## Good to know
 
 - It works in the terminal. The desktop app and VS Code panel keep their own look.
-- It makes no network requests and uses no tokens. It reads what Claude Code gives it, the session's transcript (for background tasks), `git status` and your system's memory counters.
+- It makes no network requests. Only the reminders use tokens: a few lines each, plus the work Claude does in response. It reads what Claude Code gives it, the session's transcript (for background tasks), `git status` and your system's memory counters.
+- Files changed by a shell command such as `sed` don't count as edits, and an unusual check command may not be recognized.
 - A task you stop yourself in `/tasks` leaves no mark in the transcript, so its title can stay until you resume or start a session. Monitors and workflows aren't shown.
 - On older Claude Code versions, [glintline-statusline](https://github.com/yshaish1/glintline-statusline) gives you the status line alone. It is archived and gets no updates, but still installs.
 
@@ -91,6 +104,7 @@ curl -fsSL https://raw.githubusercontent.com/yshaish1/glintline-statusline/main/
 | | |
 | --- | --- |
 | `hooks/tasks.tsx` | the task lines |
+| `hooks/smart.tsx`, `hooks/checks.ts` | the proof check and loop breaker: the first acts, the second decides what counts |
 | `hooks/status.tsx`, `statusline.py` | the status line: the first collects the data, the second draws it |
 | `themes/plumrow.json` | the theme |
 

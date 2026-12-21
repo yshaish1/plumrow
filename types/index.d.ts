@@ -7,6 +7,7 @@ export type TurnSummary = {
   edits: number
   other: number
   failed: number
+  isUntested?: boolean
 }
 
 export type Step = {

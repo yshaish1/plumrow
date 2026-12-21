@@ -272,6 +272,15 @@ def project_line(d):
     yield text
 
 
+def runs_out(pct, resets, length):
+    """When a limit is used up at the average pace of its window so far, or None if it resets first."""
+    elapsed = length - (resets - NOW)
+    if not 20 <= pct < 100 or elapsed < length / 10:  # too early to tell, or already out
+        return None
+    out = resets - length + elapsed * 100 / pct
+    return out if out < resets else None
+
+
 def session_line(d):
     model = paint(clean(get(d, "model.display_name") or get(d, "model.id", "Claude")), BOLD + PURPLE)
     if effort := get(d, "effort.level"):
@@ -286,11 +295,17 @@ def session_line(d):
     if pct is not None:
         yield f"{paint('ctx', DIM)} {bar(pct)} {percent(pct)}"
 
-    for label, key in (("5h", "five_hour"), ("7d", "seven_day")):
+    for label, key, length in (("5h", "five_hour", 18000), ("7d", "seven_day", 604800)):
         limit = get(d, f"rate_limits.{key}", {})
         if (pct := limit.get("used_percentage")) is not None:
             resets = limit.get("resets_at")
-            yield f"{paint(label, DIM)} {percent(pct)}" + (paint(f" ({duration(resets - NOW)})", GHOST) if resets else "")
+            text = f"{paint(label, DIM)} {percent(pct)}"
+            if resets and (out := runs_out(pct, resets, length)):
+                when = time.strftime("%H:%M" if out - NOW < 43200 else "%a", time.localtime(out))
+                text += paint(" (", GHOST) + paint(f"out {when}", ORANGE) + paint(f", resets {duration(resets - NOW)})", GHOST)
+            elif resets:
+                text += paint(f" ({duration(resets - NOW)})", GHOST)
+            yield text
 
     if mem := cached("memory", read_memory):
         color = {1: GREEN, 2: YELLOW}.get(mem["pressure"], RED)
