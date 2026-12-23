@@ -10,9 +10,9 @@ const agents = atom({ plugin: 'plumrow', key: 'agents' } as const, { now: 0, row
 const MAX_ROWS = 4
 const LINGER = 5000 // how long a finished agent stays
 const ACTIVE = new Set(['pending', 'running', 'waiting'])
-const PULSE = ['#e8a23d', '#8a6228'] as const // the running dot, bright and dim
+export const PULSE = ['#e8a23d', '#8a6228'] as const // the running dot, bright and dim
 
-function age(ms: number): string {
+export function age(ms: number): string {
   const s = Math.max(0, Math.floor(ms / 1000))
   if (s < 60) return `${s}s`
   const m = Math.floor(s / 60)
@@ -20,7 +20,7 @@ function age(ms: number): string {
 }
 
 const tokens = (n: number): string => (n < 1000 ? '' : n < 1e6 ? `${Math.round(n / 1000)}k` : `${(n / 1e6).toFixed(1)}M`)
-const cut = (s: string, n: number): string => (s.length <= n ? s : n < 1 ? '' : `${s.slice(0, n - 1)}…`)
+export const cut = (s: string, n: number): string => (s.length <= n ? s : n < 1 ? '' : `${s.slice(0, n - 1)}…`)
 
 // Run every second by the session.start hook in status.tsx: a plugin gets only one.
 export async function look($: EngineInterface) {

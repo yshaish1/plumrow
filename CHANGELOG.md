@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Running builds show above the prompt, with name, progress, time and time left. Background builds move there from the status line.
+
 ## 1.2.0 - 2026-12-23
 
 - Running agents show above the prompt, with type, task, time and tokens. They replace Claude Code's own agent list under the prompt.

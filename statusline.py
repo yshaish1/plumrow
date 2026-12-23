@@ -226,8 +226,8 @@ def follow_tasks(line, calls, tasks):
             tasks[task] = [title or "background task", start]
 
 
-def running_tasks(transcript):
-    """[title, start] of each background command (agents have the band in hooks/agents.tsx). Reads only what was added to the transcript since last time."""
+def running_tasks(transcript, hidden=()):
+    """[title, start] of each background command, except the hidden ids (agents and builds have the band above the prompt). Reads only what was added to the transcript since last time."""
     path = os.path.join(CACHE_DIR, f"tasks-{hashlib.sha256(transcript.encode('utf-8', 'replace')).hexdigest()[:16]}.json")
     try:
         size = os.path.getsize(transcript)
@@ -249,7 +249,7 @@ def running_tasks(transcript):
                 pos += len(line)
                 follow_tasks(line, calls, tasks)
         save(path, [pos, calls, tasks])
-    return list(tasks.values())
+    return [task for one, task in tasks.items() if one not in hidden]
 
 
 def project_line(d):
@@ -314,7 +314,7 @@ def session_line(d):
 
 
 def tasks_line(d):
-    tasks = running_tasks(get(d, "transcript_path", ""))
+    tasks = running_tasks(get(d, "transcript_path", ""), get(d, "build_tasks", []))
     for i, (title, start) in enumerate(tasks[:MAX_TASKS]):
         title = clean(" ".join(title.split()))
         title = title[:39] + "…" if len(title) > 40 else title

@@ -79,6 +79,19 @@ Don't want the reminders? Turn off **Reminders to Claude** in `/config`. `not te
 - **Open an agent:** press **ctrl+x tab**, then **tab** to a row and **enter**. Do the same again to go back.
 - These rows replace Claude Code's own agent list under the prompt. To stop an agent, use `/tasks`.
 
+## Running builds
+
+```
+1 build running
+  ● webapp · npm run build  ━━━━━━━━━━━━  58%  42s · ~30s left
+```
+
+- **Right above the prompt**, over the agents, and only while a build runs. Builds under 3 seconds don't show.
+- **The name** is the Xcode scheme, package or image being built, or else the folder.
+- **The percent** comes from the build's own output (`[34/120]`, `58%`). When the output has none, it is estimated from the last time the same build ran, and marked `~`. The first time, the bar just moves.
+- **At the end** the row says `built in 1m 12s` or `failed, exit 65 after 40s`, and leaves after 5 seconds.
+- It knows npm, pnpm, yarn, bun, Xcode, Gradle, Maven, Unity, Cargo, Go, Swift, Flutter, .NET, Docker, CMake, Make and scripts named `build`.
+
 ## Status line
 
 ```
@@ -91,7 +104,7 @@ Opus 5.5 high · ctx ━━━━━━━━━━━━ 42% · 5h 23% (2h05m) 
 
 - **Folder and git:** changed `±`, untracked `?`, ahead `↑`, behind `↓`. The dot shows the fullest of your context and limits.
 - **Model and usage:** context, 5-hour and 7-day limits with time to reset, memory colored by pressure, and the session's estimated cost.
-- **Background commands:** title and running time, only while they run.
+- **Background commands:** title and running time, only while they run. Builds show above the prompt instead.
 
 Percentages turn gold at 50% and red at 80%. Anything Claude Code doesn't report is left out.
 
@@ -109,6 +122,7 @@ curl -fsSL https://raw.githubusercontent.com/yshaish1/glintline-statusline/main/
 - It works in the terminal. The desktop app and VS Code panel keep their own look.
 - It makes no network requests. Only the reminders use tokens: a few lines each, plus the work Claude does in response. It reads what Claude Code gives it, the session's transcript (for background commands), `git status` and your system's memory counters.
 - Files changed by a shell command such as `sed` don't count as edits, and an unusual check command may not be recognized.
+- A build piped into `tail` hides its output until the end, so its percent is an estimate. The live output is read from a file Claude Code doesn't document; if that changes, estimates remain.
 - A background command you stop yourself in `/tasks` leaves no mark in the transcript, so its title can stay until you resume or start a session. Monitors and workflows aren't shown.
 - On older Claude Code versions, [glintline-statusline](https://github.com/yshaish1/glintline-statusline) gives you the status line alone. It is archived and gets no updates, but still installs.
 
@@ -118,6 +132,7 @@ curl -fsSL https://raw.githubusercontent.com/yshaish1/glintline-statusline/main/
 | --- | --- |
 | `hooks/tasks.tsx` | the task lines |
 | `hooks/agents.tsx` | the running agents above the prompt |
+| `hooks/builds.tsx`, `hooks/progress.ts` | the running builds above the prompt: the first draws, the second knows builds and reads their progress |
 | `hooks/smart.tsx`, `hooks/checks.ts` | the proof check and loop breaker: the first acts, the second decides what counts |
 | `hooks/status.tsx`, `statusline.py` | the status line: the first collects the data, the second draws it |
 | `themes/plumrow.json` | the theme |

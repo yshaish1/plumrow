@@ -38,6 +38,18 @@ export type AgentLine = {
   tokens: number
 }
 
+export type BuildLine = {
+  id: string
+  name: string
+  what: string
+  state: 'running' | 'done' | 'failed' | 'stopped'
+  start: number
+  end?: number
+  percent?: number // from the build's own output
+  last?: number // how long the same build took last time, in ms
+  code?: string // the exit code of a failed build
+}
+
 declare module 'claude-code' {
   interface PluginState {
     'plumrow': {
@@ -50,6 +62,7 @@ declare module 'claude-code' {
       tagNames: Record<string, string>
       status: string
       effort: string
+      builds: { now: number; rows: BuildLine[] }
       agents: { now: number; rows: AgentLine[] }
     }
   }

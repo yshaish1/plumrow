@@ -6,6 +6,7 @@ export const isCode = (path: string, root: string): boolean =>
   CODE.test(path) && (!path.startsWith('/') || path.startsWith(root + '/'))
 
 const WORD = '(?:test|spec|check|build|lint|typecheck|type-check|tsc|verify|e2e)'
+export const PREFIX = '^(?:\\w+=\\S* |time |(?:npx|bunx)(?: -\\S+)* |(?:pnpm exec|uv run|poetry run|bundle exec) )*'
 const CHECKS = [
   `(?:npm|pnpm|yarn|bun)(?: run)? (?:t\\b|\\S*${WORD})`,
   '(?:pytest|py\\.test|jest|vitest|mocha|ava|tsc|vue-tsc|eslint|biome|ruff|mypy|pyright|rspec|phpunit|tox|nox|playwright test|cypress run|xcodebuild|shellcheck|bats|ctest)\\b',
@@ -15,16 +16,17 @@ const CHECKS = [
   '(?:cargo|go|swift|dotnet|flutter|dart|mix|deno|zig) (?:test|build|check|vet|clippy|analyze)\\b',
   `(?:make|just|task|rake|bazel) \\S*${WORD}`,
   '(?:\\./)?(?:gradlew?|mvnw?)\\b', 'cmake --build\\b', 'claude plugin (?:validate|test)\\b',
-].map(one => new RegExp(`^(?:\\w+=\\S* |time |(?:npx|bunx)(?: -\\S+)* |(?:pnpm exec|uv run|poetry run|bundle exec) )*(?:${one})`))
+].map(one => new RegExp(`${PREFIX}(?:${one})`))
+
+// The simple commands of a shell line, without here-documents and redirections.
+export const parts = (command: string): string[] =>
+  command.replace(/<<-?\s*['"]?(\w+)['"]?[\s\S]*?\n\s*\1\b/g, ' ').split(/&&|\|\||[;|\n]/)
+    .map(part => part.replace(/^[\s({]+/, '').replace(/\s*\d?>.*$/, '').trim())
 
 /** The check a shell command runs ("npm test"), or ''. */
 export function checkIn(command: string): string {
-  const plain = command.replace(/<<-?\s*['"]?(\w+)['"]?[\s\S]*?\n\s*\1\b/g, ' ') // here-documents
-  for (const part of plain.split(/&&|\|\||[;|\n]/)) {
-    const one = part.replace(/^[\s({]+/, '').replace(/\s*\d?>.*$/, '').trim()
-    if (CHECKS.some(check => check.test(one))) return one.slice(0, 80)
-  }
-  return ''
+  const one = parts(command).find(part => CHECKS.some(check => check.test(part)))
+  return one?.slice(0, 80) ?? ''
 }
 
 /** "42 passed, 1 failed" counts in a test run's output. */

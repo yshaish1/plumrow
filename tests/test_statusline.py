@@ -113,6 +113,13 @@ class Tasks(Base):
         self.add({"type": "user", "toolUseResult": {"task_id": "b2", "task_type": "local_bash"}})
         self.assertEqual(self.shown(), "")
 
+    def test_builds_in_the_band_are_left_out(self):
+        self.start("b1", {"command": "npm run build"}, ago=65)
+        self.start("b2", {"command": "npm run dev"}, ago=65)
+        out = self.line({"transcript_path": str(self.log), "build_tasks": ["b1"]})
+        self.assertIn("◌ npm run dev 1m", out)
+        self.assertNotIn("npm run build", out)
+
     def test_many_long_tasks(self):
         for i in range(5):
             self.start(f"b{i}", {"description": f"{i} " + "long\n" * 30}, ago=90)
