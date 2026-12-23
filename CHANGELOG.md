@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.0 - 2026-12-23
 
 - Running agents show above the prompt, with type, task, time and tokens. They replace Claude Code's own agent list under the prompt.
 - The status line's last line now shows background commands only.
