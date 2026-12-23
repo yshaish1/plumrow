@@ -1,6 +1,6 @@
 {
   "name": "plumrow",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Compact task lines, a calm status line and a theme for Claude Code, with a nudge when Claude skips the tests or repeats a failing command.",
   "author": { "name": "yshaish1" },
   "homepage": "https://github.com/yshaish1/plumrow",
