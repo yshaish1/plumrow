@@ -15,6 +15,8 @@ const attached = atom({ plugin: 'plumrow', key: 'attached' } as const, [] as Att
 
 // "[Image #3]" style tags the prompt box puts in the text for pasted items.
 const TAG = /\[(?:Image|Pasted image|File|Document|PDF|Audio) #\d+\]/gi
+// The tags Claude Code puts around pasted text: <pasted_content id="c758"> … </pasted_content id="c758">
+const PASTE = /<\/?pasted_content(?: id="[^"]*")?>/g
 const promptKey = (text: string): string => text.replace(TAG, ' ').replace(/\s+/g, ' ').trim()
 const MENTION = /(?:^|\s)@[^\s]+/g
 const draft = atom({ plugin: 'plumrow', key: 'draft' } as const, { images: 0, docs: 0, files: 0 } as Draft)
@@ -503,7 +505,7 @@ export const tasks: Register = on => {
     const images = rec ? rec.images : tags
     const docs = rec ? rec.docs : 0
     const audio = rec ? rec.audio : 0
-    const shown = p.text.replace(TAG, '').replace(/[ \t]+\n/g, '\n').replace(/[ \t]{2,}/g, ' ').trim() || p.text
+    const shown = p.text.replace(TAG, '').replace(PASTE, '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').replace(/[ \t]{2,}/g, ' ').trim() || p.text
     const { Box, Text } = $.ui.resolve(e)
     // A blank line and a faint rule set each new prompt apart from the turn before it.
     const width = Math.max(10, Math.min(120, (e.viewport?.columns ?? 80) - 2))

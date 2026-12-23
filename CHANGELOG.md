@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Your prompts no longer show the `<pasted_content>` tags around pasted text.
+
 ## 1.3.0 - 2026-12-23
 
 - Running builds show above the prompt, with name, progress, time and time left. Background builds move there from the status line.
