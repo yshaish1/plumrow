@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.1 - 2026-12-23
 
 - Your prompts no longer show the `<pasted_content>` tags around pasted text.
 
