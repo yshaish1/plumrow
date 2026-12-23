@@ -4,7 +4,7 @@ https://github.com/yshaish1/plumrow - MIT License
 
   ● ~/code/webapp on main ±2 ?1 ↑1
   Opus 5.5 high · ctx ━━━━━━━━━━━━ 42% · 5h 23% (2h05m) · 7d 61% (3d4h) · mem 13/16G · $1.23
-  ◌ Run the test suite 1m · Check the docs 40s       (only while background tasks run)
+  ◌ Run the test suite 1m · npm run dev 40s       (only while background commands run)
 
 The session comes as JSON on stdin, in the fields Claude Code gives a statusLine command:
 https://code.claude.com/docs/en/statusline
@@ -197,7 +197,7 @@ def git_info(cwd):
 def follow_tasks(line, calls, tasks):
     """Update the running tasks from one transcript line. calls: titles of recent commands, by tool call."""
     if not any(mark in line for mark in (
-            b'"name":"Bash"', b'"backgroundTaskId"', b'"async_launched"', b'"task_type"', b"<task-notification>")):
+            b'"name":"Bash"', b'"backgroundTaskId"', b'"task_type"', b"<task-notification>")):
         return
     try:
         d = json.loads(line)
@@ -222,15 +222,12 @@ def follow_tasks(line, calls, tasks):
         task, title = result.get("backgroundTaskId"), ""
         if task:
             title = next((calls[b["tool_use_id"]] for b in blocks if b.get("tool_use_id") in calls), "")
-        elif result.get("status") == "async_launched":
-            task, title = result.get("agentId"), result.get("description")
-        if task:
             start = datetime.fromisoformat(d["timestamp"].replace("Z", "+00:00")).timestamp()
             tasks[task] = [title or "background task", start]
 
 
 def running_tasks(transcript):
-    """[title, start] of each background task. Reads only what was added to the transcript since last time."""
+    """[title, start] of each background command (agents have the band in hooks/agents.tsx). Reads only what was added to the transcript since last time."""
     path = os.path.join(CACHE_DIR, f"tasks-{hashlib.sha256(transcript.encode('utf-8', 'replace')).hexdigest()[:16]}.json")
     try:
         size = os.path.getsize(transcript)

@@ -26,7 +26,7 @@ At the prompt of a Claude Code terminal session:
 
 Answer `y` to add the marketplace, then pick the user scope. For the matching colors, type `/theme` and pick **Plumrow**.
 
-You need a recent Claude Code (tested on 2.1.353) and Python 3.8 or newer, on macOS, Linux or WSL.
+You need a recent Claude Code (tested on 2.1.357) and Python 3.8 or newer, on macOS, Linux or WSL.
 
 ## Update, turn off, uninstall
 
@@ -66,19 +66,32 @@ Don't want the reminders? Turn off **Reminders to Claude** in `/config`. `not te
 - **Prompts stand apart**, with attachments listed under them.
 - **Nothing is lost.** Press **ctrl+o** for the full output. Errors and edit diffs always show.
 
+## Running agents
+
+```
+2 agents running
+  ● Explore · Find auth code  1m 12s · 34k
+  ● general-purpose · Write the tests  40s · 12k
+```
+
+- **Right above the prompt**, under the task list, and only while agents run. Each row shows the agent's type, task, time and tokens.
+- **The dot is the state:** it pulses orange while running, then turns green, or red if the agent failed. The row leaves after 5 seconds.
+- **Open an agent:** press **ctrl+x tab**, then **tab** to a row and **enter**. Do the same again to go back.
+- These rows replace Claude Code's own agent list under the prompt. To stop an agent, use `/tasks`.
+
 ## Status line
 
 ```
 ● ~/code/webapp on main ±2 ?1 ↑1
 Opus 5.5 high · ctx ━━━━━━━━━━━━ 42% · 5h 23% (2h05m) · 7d 61% (3d4h) · mem 13/16G · $1.23
-◌ Run the test suite 1m · Check the docs 40s
+◌ Run the test suite 1m · npm run dev 40s
 ```
 
 <img src="assets/status.svg" alt="The status line going from green to gold to red as the context fills up" width="860">
 
 - **Folder and git:** changed `±`, untracked `?`, ahead `↑`, behind `↓`. The dot shows the fullest of your context and limits.
 - **Model and usage:** context, 5-hour and 7-day limits with time to reset, memory colored by pressure, and the session's estimated cost.
-- **Background tasks:** title and running time, only while they run.
+- **Background commands:** title and running time, only while they run.
 
 Percentages turn gold at 50% and red at 80%. Anything Claude Code doesn't report is left out.
 
@@ -94,9 +107,9 @@ curl -fsSL https://raw.githubusercontent.com/yshaish1/glintline-statusline/main/
 ## Good to know
 
 - It works in the terminal. The desktop app and VS Code panel keep their own look.
-- It makes no network requests. Only the reminders use tokens: a few lines each, plus the work Claude does in response. It reads what Claude Code gives it, the session's transcript (for background tasks), `git status` and your system's memory counters.
+- It makes no network requests. Only the reminders use tokens: a few lines each, plus the work Claude does in response. It reads what Claude Code gives it, the session's transcript (for background commands), `git status` and your system's memory counters.
 - Files changed by a shell command such as `sed` don't count as edits, and an unusual check command may not be recognized.
-- A task you stop yourself in `/tasks` leaves no mark in the transcript, so its title can stay until you resume or start a session. Monitors and workflows aren't shown.
+- A background command you stop yourself in `/tasks` leaves no mark in the transcript, so its title can stay until you resume or start a session. Monitors and workflows aren't shown.
 - On older Claude Code versions, [glintline-statusline](https://github.com/yshaish1/glintline-statusline) gives you the status line alone. It is archived and gets no updates, but still installs.
 
 ## Contributing
@@ -104,6 +117,7 @@ curl -fsSL https://raw.githubusercontent.com/yshaish1/glintline-statusline/main/
 | | |
 | --- | --- |
 | `hooks/tasks.tsx` | the task lines |
+| `hooks/agents.tsx` | the running agents above the prompt |
 | `hooks/smart.tsx`, `hooks/checks.ts` | the proof check and loop breaker: the first acts, the second decides what counts |
 | `hooks/status.tsx`, `statusline.py` | the status line: the first collects the data, the second draws it |
 | `themes/plumrow.json` | the theme |

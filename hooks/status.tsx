@@ -1,6 +1,8 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
+import { look } from './agents'
+
 // The status line: statusline.py draws it, from the same JSON a `statusLine` command gets.
 const line = atom({ plugin: 'plumrow', key: 'status' } as const, '')
 const effort = atom({ plugin: 'plumrow', key: 'effort' } as const, '')
@@ -49,6 +51,7 @@ export const status: Register = on => {
   on('session.start', async ($, e, next) => {
     const started = await next(e)
     if (e.surface === 'terminal') {
+      $.clock.every(1000, () => look($).catch(() => {}))
       $.clock.every(1000, () => draw($).catch(() => {
         if (!hasFailed) $.ui.log('plumrow: the status line needs Python 3.8 or newer (python3).')
         hasFailed = true

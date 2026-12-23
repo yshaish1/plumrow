@@ -119,7 +119,7 @@ const NOUN: Record<Kind, [string, string]> = {
 }
 // The verb's color, by kind.
 // One fixed palette, so every theme and terminal shows the same colors.
-const PAL = {
+export const PAL = {
   green: '#4ec97a',  // done dot, "Ran"
   gold: '#d7ba7d',   // "Explored", current step
   orange: '#e8a23d', // running dot
@@ -360,7 +360,7 @@ function count(kind: Kind) {
   else cur.other++
 }
 
-function plural(n: number, one: string, many: string) {
+export function plural(n: number, one: string, many: string) {
   return `${n} ${n === 1 ? one : many}`
 }
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Running agents show above the prompt, with type, task, time and tokens. They replace Claude Code's own agent list under the prompt.
+- The status line's last line now shows background commands only.
+
 ## 1.1.0 - 2026-12-21
 
 - Proof check: a turn that changed code without a passing check ends with "not tested", and Claude is asked once to run your project's check.

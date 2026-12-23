@@ -28,6 +28,16 @@ export type Attached = {
 
 export type Draft = { images: number; docs: number; files: number }
 
+export type AgentLine = {
+  id: string
+  type: string
+  task: string
+  state: 'running' | 'done' | 'failed' | 'stopped'
+  start: number
+  end?: number
+  tokens: number
+}
+
 declare module 'claude-code' {
   interface PluginState {
     'plumrow': {
@@ -40,6 +50,7 @@ declare module 'claude-code' {
       tagNames: Record<string, string>
       status: string
       effort: string
+      agents: { now: number; rows: AgentLine[] }
     }
   }
 }

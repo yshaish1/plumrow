@@ -105,10 +105,10 @@ class Tasks(Base):
         self.start("b1", {"description": "Run the tests", "command": "make test"}, ago=185)
         self.start("b2", {"command": "npm run dev"}, ago=7300)
         self.start("a1", {}, ago=65, status="async_launched", agentId="a1", description="Check the docs")
-        self.assertEqual(self.shown(), "◌ Run the tests 3m · npm run dev 2h01m · Check the docs 1m\n")
+        self.assertEqual(self.shown(), "◌ Run the tests 3m · npm run dev 2h01m\n")
         self.notify("b1", status="")  # an update, not the end
         self.assertIn("Run the tests", self.shown())
-        self.notify("b1", "a1")
+        self.notify("b1")
         self.assertEqual(self.shown(), "◌ npm run dev 2h01m\n")
         self.add({"type": "user", "toolUseResult": {"task_id": "b2", "task_type": "local_bash"}})
         self.assertEqual(self.shown(), "")
