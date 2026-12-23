@@ -128,7 +128,7 @@ def turn(app, x):
         start, end = .3 + (n - 1) * 2.1 / len(PROMPT), .3 + n * 2.1 / len(PROMPT) if n < len(PROMPT) else 3
         out += during(text([(PROMPT[:n], FG, False)], x + 2 * CHAR, y + 6), start, end, total)
 
-    s.running_tasks = lambda _: [["Watch the test server", NOW + 6]] if NOW + 7 <= s.NOW < NOW + 17 else []
+    s.running_tasks = lambda _, hidden=(): [["Watch the test server", NOW + 6]] if NOW + 7 <= s.NOW < NOW + 17 else []
     fill = [38] * 5 + [41, 41, 41, 41, 44, 46, 46, 46, 46, 46, 49, 49, 49, 49, 49]
     out += status([session(app, pct, cost=1.1 + pct / 100) for pct in fill], x, y + 48)
     return window(out, 940, y + 118, "Claude Code")
@@ -136,7 +136,7 @@ def turn(app, x):
 
 def filling(app, x):
     """The context filling up, green to red."""
-    s.running_tasks = lambda _: []
+    s.running_tasks = lambda _, hidden=(): []
     frames = [session(app, pct, five=8 + pct * 8 // 10, cost=pct / 20) for pct in range(6, 96, 6)]
     frames += frames[-1:] * 3
     return window(status(frames, x, 66), 940, 112, "as the context fills up")
